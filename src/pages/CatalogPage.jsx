@@ -7,6 +7,7 @@ import LoadMoreButton from "../components/LoadMoreButton";
 import Loader from "../components/Loader";
 import EmptyState from "../components/EmptyState";
 import { cancelList } from "../api/requestControllers";
+import CoverImage from "../components/CoverImage";
 
 export default function CatalogPage() {
   const dispatch = useDispatch();
@@ -44,6 +45,10 @@ export default function CatalogPage() {
         <ul>
           {list.map((c) => (
             <li key={c.id}>
+              {/* Обкладинка з першої доступної фотки або фолбек */}
+              <CoverImage camper={c} width={260} height={180} />
+
+              {/* Твоя існуюча картка з кнопками / лінками */}
               <CamperCard camper={c} />
             </li>
           ))}
