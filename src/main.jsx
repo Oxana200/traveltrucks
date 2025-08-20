@@ -1,17 +1,17 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
 import { Provider } from "react-redux";
 import { BrowserRouter } from "react-router-dom";
-import { store } from "./app/store";
-import App from "./App";
+import { store } from "./app/store"; // якщо у тебе default export — заміни на: import store from "./app/store";
+import AppRouter from "./router/AppRouter";
 import "./index.css";
 
-ReactDOM.createRoot(document.getElementById("root")).render(
-  <React.StrictMode>
+createRoot(document.getElementById("root")).render(
+  <StrictMode>
     <Provider store={store}>
       <BrowserRouter>
-        <App />
+        <AppRouter />
       </BrowserRouter>
     </Provider>
-  </React.StrictMode>
+  </StrictMode>
 );
