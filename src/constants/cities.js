@@ -1,13 +1,5 @@
-// Уніфікований список міст із даних бекенда
-export const CITIES = [
-    "Kyiv",
-    "Poltava",
-    "Dnipro",
-    "Odesa",
-    "Kharkiv",
-    "Sumy",
-    "Lviv",
-];
+// ВАЖЛИВО: саме так, з великими літерами - CITIES (named export)
+export const CITIES = ["Kyiv", "Poltava", "Dnipro", "Odesa", "Kharkiv", "Sumy", "Lviv"];
 
-// Перетворює назву міста в точний location рядок для бекенда
+// Мапить вибір міста на точний формат location для бекенду
 export const toLocation = (city) => (city ? `Ukraine, ${city}` : "");

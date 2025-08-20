@@ -1,13 +1,11 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import {
-  resetAndFetchCampers,
-  loadMoreCampers,
-} from "../features/campers/campersSlice";
+import { resetAndFetchCampers, loadMoreCampers } from "../features/campers/campersSlice";
 import CamperCard from "../components/CamperCard";
 import FiltersPanel from "../components/FiltersPanel";
 import LoadMoreButton from "../components/LoadMoreButton";
 import Loader from "../components/Loader";
+import EmptyState from "../components/EmptyState";
 import { cancelList } from "../api/requestControllers";
 
 export default function CatalogPage() {
@@ -17,9 +15,12 @@ export default function CatalogPage() {
 
   useEffect(() => {
     dispatch(resetAndFetchCampers());
-    // на розмонтуванні — скасувати будь-який активний запит списку
     return () => cancelList();
   }, [dispatch]);
+
+  const isLoading = status === "loading";
+  const isLoadingMore = status === "loadingMore";
+  const isEmpty = !list.length && (status === "succeeded" || status === "idle");
 
   return (
     <div>
@@ -27,25 +28,31 @@ export default function CatalogPage() {
 
       <FiltersPanel />
 
-      {status === "loading" && <Loader />}
-      {error && (
+      {isLoading && <Loader />}
+
+      {isEmpty && !isLoading && (
+        <EmptyState title="Нічого не знайдено" hint="Змініть фільтри або локацію." />
+      )}
+
+      {error && status === "failed" && (
         <div role="alert" style={{ color: "crimson" }}>
-          Error: {error}
+          Помилка: {error}
         </div>
       )}
-      {!list.length && status === "succeeded" && <div>No results found.</div>}
 
-      <ul>
-        {list.map((c) => (
-          <li key={c.id}>
-            <CamperCard camper={c} />
-          </li>
-        ))}
-      </ul>
+      {!!list.length && (
+        <ul>
+          {list.map((c) => (
+            <li key={c.id}>
+              <CamperCard camper={c} />
+            </li>
+          ))}
+        </ul>
+      )}
 
       {hasMore && (
         <LoadMoreButton
-          disabled={status === "loadingMore"}
+          disabled={isLoadingMore}
           onClick={() => dispatch(loadMoreCampers())}
         />
       )}
