@@ -1,0 +1,1 @@
+export default function HomePage(){ return <button onClick={()=>location.assign('/catalog')}>View Now</button>; }

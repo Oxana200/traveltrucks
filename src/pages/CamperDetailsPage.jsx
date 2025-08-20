@@ -1,0 +1,1 @@
+export default function CamperDetailsPage(){ return <div>Camper details</div>; }
