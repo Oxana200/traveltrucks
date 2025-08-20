@@ -1,12 +1,44 @@
-# React + Vite
+# TravelTrucks — фронтенд
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Клієнтська частина веб-додатку для оренди кемперів. Реалізовано головну сторінку, каталог із фільтрами та пагінацією, сторінку деталей із галереєю, характеристиками, відгуками та формою бронювання. Стек: Vite, React, Redux Toolkit, React Router, Axios.
 
-Currently, two official plugins are available:
+## Основні функції
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Маршрути: `/` (Home), `/catalog` (каталог), `/catalog/:id` (деталі).
+- Фільтрація **на бекенді**: локація (випадаючий список міст → `Ukraine, <City>`), тип кузова (`panelTruck | fullyIntegrated | alcove`), фічі (`AC, bathroom, kitchen, TV, radio, refrigerator, microwave, gas, water`). Перед новим запитом результати скидаються.
+- Пагінація кнопкою **Load More** з урахуванням активних фільтрів.
+- Обране із персистом у `localStorage`.
+- Деталі кемпера: галерея фото (універсальний екстрактор URL), блоки **Features/Details**, відгуки з 5-зірковим рейтингом, форма бронювання з валідацією та нотифікацією про успіх.
+- Ціна відображається у форматі `8000.00`.
 
-## Expanding the ESLint configuration
+## Встановлення та запуск
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Вимоги: Node.js 18+
+
+```bash
+# встановити залежності
+npm install
+
+# режим розробки
+npm run dev
+
+# прод-збірка
+npm run build
+
+# прев’ю прод-збірки локально
+npm run preview
+```
+
+## Використання
+
+1. Відкрити `/` і натиснути **View Now** для переходу до каталогу.
+2. На `/catalog` обрати фільтри та натиснути **Apply filters** (результати оновляться з бекенду).
+3. Догружати картки кнопкою **Load More**; додавати/видаляти в **Обране**.
+4. Натиснути **Show more** на картці — відкриється `/catalog/:id` у новій вкладці з галереєю, характеристиками, відгуками та формою бронювання.
+5. Заповнити форму (ім’я, email, дата) — після відправлення з’явиться нотифікація про успішне бронювання.
+
+## Автор
+
+- Ім’я: Оксана
+- GitHub: https://github.com/Oxana200
+- Email: oxanamoisiuk7@gmail.com
