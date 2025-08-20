@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { setLocation, setForm, setFeature } from "../features/filters/filtersSlice";
 import { resetAndFetchCampers } from "../features/campers/campersSlice";
 import { CITIES, toLocation } from "../constants/cities";
+import { FEATURE_ICON_BY_KEY } from "../constants/featureIcons";
 
 const featureKeys = ["AC","bathroom","kitchen","TV","radio","refrigerator","microwave","gas","water"];
 
@@ -10,7 +11,6 @@ export default function FiltersPanel() {
   const dispatch = useDispatch();
   const f = useSelector((s) => s.filters);
 
-  // витягуємо місто з "Ukraine, City"
   const initialCity = useMemo(() => {
     if (!f.location) return "";
     const parts = String(f.location).split(",");
@@ -27,11 +27,9 @@ export default function FiltersPanel() {
     dispatch(setLocation(toLocation(city)));
     dispatch(setForm(form));
     featureKeys.forEach((k) => dispatch(setFeature({ key: k, value: !!features[k] })));
-    // ВАЖЛИВО: тут і відбувається "скидання попередніх результатів" + перший запит
     dispatch(resetAndFetchCampers());
   };
 
-  // Підтримка Enter — дозволяє шукати з клавіатури
   const onKeyDown = (e) => {
     if (e.key === "Enter") {
       e.preventDefault();
@@ -41,7 +39,6 @@ export default function FiltersPanel() {
 
   return (
     <div onKeyDown={onKeyDown}>
-      {/* Локація */}
       <div>
         <label>
           Location:&nbsp;
@@ -54,7 +51,6 @@ export default function FiltersPanel() {
         </label>
       </div>
 
-      {/* Тип кузова */}
       <div>
         <label>
           Form:&nbsp;
@@ -67,25 +63,26 @@ export default function FiltersPanel() {
         </label>
       </div>
 
-      {/* Фічі */}
       <fieldset>
         <legend>Features</legend>
-        {featureKeys.map((k) => (
-          <label key={k} style={{ marginRight: 8 }}>
-            <input
-              type="checkbox"
-              checked={!!features[k]}
-              onChange={(e) => setFeatures((p) => ({ ...p, [k]: e.target.checked }))}
-            /> {k}
-          </label>
-        ))}
+        {featureKeys.map((k) => {
+          const Icon = FEATURE_ICON_BY_KEY[k];
+          return (
+            <label key={k} style={{ marginRight: 8 }}>
+              <input
+                type="checkbox"
+                checked={!!features[k]}
+                onChange={(e) => setFeatures((p) => ({ ...p, [k]: e.target.checked }))}
+              />{" "}
+              {Icon ? <Icon width={16} height={16} aria-hidden="true" /> : null}{" "}
+              {k}
+            </label>
+          );
+        })}
       </fieldset>
 
       <div style={{ marginTop: 8 }}>
         <button onClick={apply}>Search</button>
-        {/* Кнопки Reset немає по макету. 
-            Щоб "очистити" — обираємо Any у селектах та знімаємо чекбокси, 
-            потім тиснемо Search. */}
       </div>
     </div>
   );
