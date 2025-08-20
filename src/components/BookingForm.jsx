@@ -1,6 +1,7 @@
 import { useState } from "react";
 import DatePicker from "react-datepicker";
 import { uk } from "date-fns/locale";
+import toast from "react-hot-toast";
 
 // Хелпер для ISO-подання дати (YYYY-MM-DD)
 const toISODate = (d) => {
@@ -14,7 +15,7 @@ const toISODate = (d) => {
 export default function BookingForm({ camper }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [date, setDate] = useState(null); // <-- тепер Date, не рядок
+  const [date, setDate] = useState(null); // Date
   const [comment, setComment] = useState("");
 
   const today = new Date();
@@ -22,11 +23,10 @@ export default function BookingForm({ camper }) {
   const onSubmit = (e) => {
     e.preventDefault();
 
-    if (!name.trim()) return alert("Enter your name");
-    if (!/^\S+@\S+\.\S+$/.test(email)) return alert("Enter a valid email");
-    if (!date) return alert("Choose booking date");
+    if (!name.trim()) return toast.error("Вкажіть ім’я");
+    if (!/^\S+@\S+\.\S+$/.test(email)) return toast.error("Невалідний email");
+    if (!date) return toast.error("Оберіть дату бронювання");
 
-    // Тут можна зробити POST. Зараз — лише нотифікація для ТЗ.
     const payload = {
       camperId: camper?.id ?? null,
       name,
@@ -34,8 +34,10 @@ export default function BookingForm({ camper }) {
       date: toISODate(date),
       comment: comment.trim(),
     };
-    // console.log("Booking payload:", payload);
-    alert("Booking successful");
+
+    // Імітація запиту (можна замінити на реальний POST, якщо зʼявиться ендпоінт)
+    // toast.promise(Promise.resolve(), { loading: "Надсилаємо…", success: "Бронювання успішне", error: "Помилка" })
+    toast.success("Бронювання успішне");
 
     // Очистка
     setName("");
@@ -76,21 +78,18 @@ export default function BookingForm({ camper }) {
         <div>
           <label>
             Booking date
-            {/* react-datepicker */}
             <DatePicker
               selected={date}
               onChange={setDate}
-              locale={uk}                 // українські назви місяців/днів
-              dateFormat="dd.MM.yyyy"     // формат у інпуті
-              minDate={today}             // не дозволяємо минулі дні
+              locale={uk}
+              dateFormat="dd.MM.yyyy"
+              minDate={today}
               placeholderText="Select a date"
               showPopperArrow
               popperPlacement="bottom-start"
               showMonthDropdown
               showYearDropdown
               dropdownMode="select"
-              // щоб інпут не дозволяв вільний текст — за бажанням:
-              // customInput={<input readOnly />}
             />
           </label>
         </div>
