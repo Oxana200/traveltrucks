@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { setLocation, setForm, setFeature, resetFilters } from "../features/filters/filtersSlice";
+import { setLocation, setForm, setFeature } from "../features/filters/filtersSlice";
 import { resetAndFetchCampers } from "../features/campers/campersSlice";
 import { CITIES, toLocation } from "../constants/cities";
 
@@ -10,6 +10,7 @@ export default function FiltersPanel() {
   const dispatch = useDispatch();
   const f = useSelector((s) => s.filters);
 
+  // витягуємо місто з "Ukraine, City"
   const initialCity = useMemo(() => {
     if (!f.location) return "";
     const parts = String(f.location).split(",");
@@ -18,25 +19,29 @@ export default function FiltersPanel() {
 
   const [city, setCity] = useState(initialCity);
   const [form, setFrm] = useState(f.form);
-  const [features, setFeatures] = useState(featureKeys.reduce((acc, k) => ({ ...acc, [k]: !!f[k] }), {}));
+  const [features, setFeatures] = useState(
+    featureKeys.reduce((acc, k) => ({ ...acc, [k]: !!f[k] }), {})
+  );
 
   const apply = () => {
     dispatch(setLocation(toLocation(city)));
     dispatch(setForm(form));
     featureKeys.forEach((k) => dispatch(setFeature({ key: k, value: !!features[k] })));
-    dispatch(resetAndFetchCampers()); // скидання + перша сторінка за новими фільтрами
+    // ВАЖЛИВО: тут і відбувається "скидання попередніх результатів" + перший запит
+    dispatch(resetAndFetchCampers());
   };
 
-  const clear = () => {
-    dispatch(resetFilters());
-    dispatch(resetAndFetchCampers());
-    setCity("");
-    setFrm("");
-    setFeatures(featureKeys.reduce((a, k) => ({ ...a, [k]: false }), {}));
+  // Підтримка Enter — дозволяє шукати з клавіатури
+  const onKeyDown = (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      apply();
+    }
   };
 
   return (
-    <div>
+    <div onKeyDown={onKeyDown}>
+      {/* Локація */}
       <div>
         <label>
           Location:&nbsp;
@@ -49,6 +54,7 @@ export default function FiltersPanel() {
         </label>
       </div>
 
+      {/* Тип кузова */}
       <div>
         <label>
           Form:&nbsp;
@@ -61,6 +67,7 @@ export default function FiltersPanel() {
         </label>
       </div>
 
+      {/* Фічі */}
       <fieldset>
         <legend>Features</legend>
         {featureKeys.map((k) => (
@@ -75,8 +82,10 @@ export default function FiltersPanel() {
       </fieldset>
 
       <div style={{ marginTop: 8 }}>
-        <button onClick={apply}>Apply filters</button>
-        <button onClick={clear}>Reset</button>
+        <button onClick={apply}>Search</button>
+        {/* Кнопки Reset немає по макету. 
+            Щоб "очистити" — обираємо Any у селектах та знімаємо чекбокси, 
+            потім тиснемо Search. */}
       </div>
     </div>
   );
