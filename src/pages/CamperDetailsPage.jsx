@@ -9,6 +9,7 @@ import DetailsBlock from "../components/DetailsBlock";
 import Reviews from "../components/Reviews";
 import BookingForm from "../components/BookingForm";
 import { extractPhotos } from "../utils/extractPhotos";
+import { cancelDetails } from "../api/requestControllers";
 
 export default function CamperDetailsPage() {
   const { id } = useParams();
@@ -17,7 +18,11 @@ export default function CamperDetailsPage() {
 
   useEffect(() => {
     dispatch(fetchCamperById(id));
-    return () => dispatch(clearDetails());
+    // на розмонтуванні — скасувати активний запит деталей
+    return () => {
+      cancelDetails();
+      dispatch(clearDetails());
+    };
   }, [dispatch, id]);
 
   if (status === "loading") return <Loader />;
@@ -32,7 +37,6 @@ export default function CamperDetailsPage() {
       {camper.location ? <p>{camper.location}</p> : null}
       {camper.price != null ? <p>{formatPrice(camper.price)}</p> : null}
 
-      {/* Галерея (працює з різними форматами полів; якщо URL немає — блок не показуємо) */}
       {!!photos.length && (
         <section>
           <h3>Gallery</h3>
@@ -47,7 +51,6 @@ export default function CamperDetailsPage() {
                   loading="lazy"
                   referrerPolicy="no-referrer"
                   onError={(e) => {
-                    // якщо хост не дозволяє хотлінк — сховаємо зламане зображення
                     e.currentTarget.style.display = "none";
                   }}
                 />

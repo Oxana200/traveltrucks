@@ -19,7 +19,11 @@ const toArray = (data) => {
     return [];
 };
 
-export async function getCampers({ page, limit, filters }) {
+/**
+ * Отримати список кемперів з бекенду.
+ * Підтримує { signal } для скасування попередніх запитів.
+ */
+export async function getCampers({ page, limit, filters, signal } = {}) {
     const params = new URLSearchParams();
     params.set("page", page);
     params.set("limit", limit);
@@ -31,11 +35,15 @@ export async function getCampers({ page, limit, filters }) {
         if (filters?.[k]) params.set(k, "true");
     });
 
-    const { data } = await api.get(`/campers?${params.toString()}`);
-    return toArray(data); // <-- завжди масив
+    const { data } = await api.get(`/campers?${params.toString()}`, { signal });
+    return toArray(data);
 }
 
-export async function getCamperById(id) {
-    const { data } = await api.get(`/campers/${id}`);
+/**
+ * Отримати деталі кемпера за ID.
+ * Підтримує { signal } для скасування попередніх запитів.
+ */
+export async function getCamperById(id, { signal } = {}) {
+    const { data } = await api.get(`/campers/${id}`, { signal });
     return data;
 }

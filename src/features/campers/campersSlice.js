@@ -1,15 +1,23 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { getCampers } from "../../api/campersApi";
+import { createListSignal } from "../../api/requestControllers";
 
 const PAGE_SIZE = 12;
+
+// Допоміжна перевірка на скасування (Axios + AbortController)
+const isCanceled = (err) =>
+    err?.name === "CanceledError" ||
+    err?.message === "canceled" ||
+    err?.code === "ERR_CANCELED";
 
 export const resetAndFetchCampers = createAsyncThunk(
     "campers/resetAndFetch",
     async (_, { getState }) => {
         const { filters } = getState();
         const page = 1;
-        const data = await getCampers({ page, limit: PAGE_SIZE, filters });
-        return { data, page }; // data — масив
+        const signal = createListSignal(); // скасовує попередній запит списку
+        const data = await getCampers({ page, limit: PAGE_SIZE, filters, signal });
+        return { data, page }; // масив
     }
 );
 
@@ -18,17 +26,19 @@ export const loadMoreCampers = createAsyncThunk(
     async (_, { getState }) => {
         const { campers, filters } = getState();
         const nextPage = campers.page + 1;
+        const signal = createListSignal(); // скасовує попередній/паралельний "load more"
         const data = await getCampers({
             page: nextPage,
             limit: campers.limit,
             filters,
+            signal,
         });
-        return { data, page: nextPage }; // data — масив
+        return { data, page: nextPage }; // масив
     }
 );
 
 const initialState = {
-    items: [], // <-- масив за замовчуванням
+    items: [],
     page: 1,
     limit: PAGE_SIZE,
     hasMore: true,
@@ -63,6 +73,11 @@ const campersSlice = createSlice({
                 s.status = "succeeded";
             })
             .addCase(resetAndFetchCampers.rejected, (s, a) => {
+                if (isCanceled(a.error)) {
+                    // якщо скасовано — не вважаємо це помилкою
+                    s.status = "idle";
+                    return;
+                }
                 s.status = "failed";
                 s.error = a.error?.message || "Failed to load campers";
             })
@@ -80,6 +95,10 @@ const campersSlice = createSlice({
                 s.status = "succeeded";
             })
             .addCase(loadMoreCampers.rejected, (s, a) => {
+                if (isCanceled(a.error)) {
+                    s.status = "idle";
+                    return;
+                }
                 s.status = "failed";
                 s.error = a.error?.message || "Failed to load more campers";
             });
@@ -88,3 +107,4 @@ const campersSlice = createSlice({
 
 export const { hardReset } = campersSlice.actions;
 export default campersSlice.reducer;
+

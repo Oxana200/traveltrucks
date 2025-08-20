@@ -8,17 +8,17 @@ import CamperCard from "../components/CamperCard";
 import FiltersPanel from "../components/FiltersPanel";
 import LoadMoreButton from "../components/LoadMoreButton";
 import Loader from "../components/Loader";
+import { cancelList } from "../api/requestControllers";
 
 export default function CatalogPage() {
   const dispatch = useDispatch();
   const { items, status, hasMore, error } = useSelector((s) => s.campers);
-
-  // гарантія масиву на рендері
   const list = Array.isArray(items) ? items : [];
 
   useEffect(() => {
-    // перший запит при монтуванні сторінки
     dispatch(resetAndFetchCampers());
+    // на розмонтуванні — скасувати будь-який активний запит списку
+    return () => cancelList();
   }, [dispatch]);
 
   return (
