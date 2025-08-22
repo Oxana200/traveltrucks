@@ -1,0 +1,108 @@
+/* База — керуємося CSS-змінними, які варіанти нижче перевизначають */
+.chip {
+    /* базові змінні з дефолтами */
+    --dir: column;
+    --justify: center;
+    --align: center;
+    --gap: 6px;
+
+    --w: 112px;
+    --h: 96px;
+    --px: 0px;
+    --py: 0px;
+    --radius: 12px;
+
+    --border: #e5e7eb;
+    --bg: #fff;
+    --fg: #101828;
+
+    --icon-size: 32px;
+    /* дефолт для плитки */
+
+    display: inline-flex;
+    flex-direction: var(--dir);
+    justify-content: var(--justify);
+    align-items: var(--align);
+    gap: var(--gap);
+
+    width: var(--w);
+    height: var(--h);
+    padding: var(--py) var(--px);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--fg);
+
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    text-align: center;
+
+    cursor: pointer;
+    user-select: none;
+    transition: border-color .15s ease, background-color .15s ease;
+}
+
+/* Активний стан (спільний для всіх варіантів) */
+.active {
+    border-color: #e44848;
+}
+
+/* Іконка керується змінною --icon-size */
+.chipIcon {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    flex: 0 0 var(--icon-size);
+}
+
+/* === ВАРІАНТИ =================================================== */
+
+/* 1) Плитка для панелі фільтрів (112x96), як у твоєму коді */
+.variant_tile {
+    --dir: column;
+    --justify: center;
+    --align: center;
+    --gap: 6px;
+
+    --w: 112px;
+    --h: 96px;
+    --px: 0px;
+    --py: 0px;
+    --radius: 12px;
+
+    --border: #e5e7eb;
+    --bg: #fff;
+
+    --icon-size: 32px;
+}
+
+/* 2) «Піґулка» для картки кемпера (Figma: H=48, gap=8, padding 12/18, radius~100) */
+.variant_pill {
+    --dir: row;
+    --justify: flex-start;
+    --align: center;
+    --gap: 8px;
+
+    --w: auto;
+    /* ширину дає контент */
+    --h: 48px;
+    --px: 18px;
+    --py: 12px;
+    --radius: 100px;
+
+    --border: #dadee1;
+    --bg: #f2f4f7;
+    /* можна прибрати, якщо треба прозорий фон */
+
+    --icon-size: 20px;
+}
+
+.static {
+    cursor: default;
+    /* звичайний курсор */
+    /* за бажанням: вимкнути кліки взагалі
+  pointer-events: none;
+  */
+}

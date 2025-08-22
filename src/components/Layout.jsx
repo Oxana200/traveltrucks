@@ -15,7 +15,7 @@ export default function Layout() {
         }}
       />
 
-      <main style={{ maxWidth: 1200, margin: "0 auto", padding: "0 20px 40px" }}>
+      <main style={{ maxWidth: 1440, margin: "0 auto", padding: "0 20px 40px" }}>
         <Outlet />
       </main>
     </>

@@ -12,6 +12,8 @@ import {
     IconGrid1x2,
     IconGrid2x2,
     IconGrid3x3,
+    IconFuel,
+    IconRadio
 } from "../assets/icons";
 
 const RAW = {
@@ -28,6 +30,8 @@ const RAW = {
     panelTruck: IconGrid1x2,
     fullyIntegrated: IconGrid2x2,
     alcove: IconGrid3x3,
+    engine: IconFuel,
+    radio: IconRadio,
 };
 
 

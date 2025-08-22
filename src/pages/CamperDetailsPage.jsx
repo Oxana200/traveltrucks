@@ -1,6 +1,7 @@
-import { useEffect } from "react";
+// src/pages/CamperDetailsPage.jsx
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useParams } from "react-router-dom";
+import { useParams, useLocation } from "react-router-dom";
 import { fetchCamperById, clearDetails } from "../features/camperDetails/camperDetailsSlice";
 import { formatPrice } from "../utils/formatPrice";
 import Loader from "../components/Loader";
@@ -13,12 +14,20 @@ import { cancelDetails } from "../api/requestControllers";
 
 export default function CamperDetailsPage() {
   const { id } = useParams();
+  const locationRouter = useLocation();
   const dispatch = useDispatch();
   const { entity: camper, status, error } = useSelector((s) => s.camperDetails);
 
+  // простий таб-перемикач: features | reviews
+  const [tab, setTab] = useState("features");
+
+  // ініціалізувати таб з хеша #reviews (якщо прийшли з каталогу)
+  useEffect(() => {
+    if (locationRouter.hash === "#reviews") setTab("reviews");
+  }, [locationRouter.hash]);
+
   useEffect(() => {
     dispatch(fetchCamperById(id));
-    // на розмонтуванні — скасувати активний запит деталей
     return () => {
       cancelDetails();
       dispatch(clearDetails());
@@ -50,9 +59,7 @@ export default function CamperDetailsPage() {
                   height="160"
                   loading="lazy"
                   referrerPolicy="no-referrer"
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                  }}
+                  onError={(e) => (e.currentTarget.style.display = "none")}
                 />
               </li>
             ))}
@@ -60,16 +67,51 @@ export default function CamperDetailsPage() {
         </section>
       )}
 
-      {camper.description ? (
-        <section>
-          <h3>Description</h3>
-          <p>{camper.description}</p>
-        </section>
-      ) : null}
+      {/* Перемичка (таби) — без стилів */}
+      <nav role="tablist" aria-label="Details tabs">
+        <button
+          role="tab"
+          id="tab-features"
+          aria-controls="panel-features"
+          aria-selected={tab === "features"}
+          onClick={() => setTab("features")}
+          type="button"
+        >
+          Features
+        </button>
+        <button
+          role="tab"
+          id="tab-reviews"
+          aria-controls="panel-reviews"
+          aria-selected={tab === "reviews"}
+          onClick={() => setTab("reviews")}
+          type="button"
+        >
+          Reviews
+        </button>
+      </nav>
 
-      <FeaturesBlock camper={camper} />
-      <DetailsBlock camper={camper} />
-      <Reviews camper={camper} />
+      {/* Вміст табів */}
+      <section
+        id="panel-features"
+        role="tabpanel"
+        aria-labelledby="tab-features"
+        hidden={tab !== "features"}
+      >
+        <FeaturesBlock camper={camper} />
+        <DetailsBlock camper={camper} />
+      </section>
+
+      <section
+        id="panel-reviews"
+        role="tabpanel"
+        aria-labelledby="tab-reviews"
+        hidden={tab !== "reviews"}
+      >
+        <Reviews camper={camper} />
+      </section>
+
+      {/* Бронювання як окремий блок (поза табами) */}
       <BookingForm camper={camper} />
     </div>
   );

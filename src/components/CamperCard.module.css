@@ -1,0 +1,209 @@
+.card {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 24px;
+    align-items: start;
+
+    border: 1px solid #dadde1;
+    border-radius: 20px;
+    padding: 24px;
+    width: 888px;
+    height: 368px;
+}
+
+.cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    background: #f2f4f7;
+}
+
+/* ВАЖЛИВО: грід-айтеми за замовчуванням не стискаються.
+   Це дозволяє заголовку всередині нормально обрізатися. */
+.body {
+    min-width: 0;
+}
+
+/* Хедер теж має дозволяти дітям стискатись */
+.header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+/* Заголовок: один рядок + ellipsis, може стискатись */
+.title {
+    margin: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+    /* критично для flex */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 1.33333;
+    color: #101828;
+
+    margin-bottom: 8px;
+}
+
+/* Правий блок (ціна + серце) — фіксована ширина, не стискається */
+.priceFav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 0 0 auto;
+    /* не дозволяємо стискання */
+}
+
+/* Щоб число не переносилось і не «трусило» верстку */
+.price {
+    font-weight: 700;
+    color: #101828;
+    white-space: nowrap;
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 1.33333;
+    color: #101828;
+}
+
+/* Кнопка-серце — фіксована, без стиснення */
+.favBtn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    line-height: 0;
+    cursor: pointer;
+    flex: 0 0 auto;
+    /* не стискається */
+}
+
+.location {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.locIcon {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    color: currentColor;
+    /* SVG має підтримувати currentColor */
+}
+
+.locationText {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+}
+
+
+.meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: #101828;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.subMeta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.ratingLink {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    /* під макет */
+    text-underline-offset: 2px;
+    text-decoration-color: currentColor;
+    white-space: nowrap;
+    /* щоб не ламало на два рядки */
+}
+
+.star {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    color: #ffc531;
+    /* якщо іконка підтримує currentColor */
+}
+
+.desc {
+    margin-top: 10px;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #475467;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    /* короткий опис у 2 рядки */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tagItem {}
+
+.break {
+    flex-basis: 100%;
+    height: 0;
+    padding: 0;
+    margin: 0;
+}
+
+.actions {
+    margin-top: 16px;
+}
+
+.moreBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 200px;
+    width: 166px;
+    height: 56px;
+    background: #e44848;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    color: #fff;
+    margin-top: 24px;
+    transition: filter .15s ease, opacity .15s ease;
+}
+
+.moreBtn:hover {
+    background: #d84343;
+    text-decoration: none;
+}
+
+/* Адаптив */
+@media (max-width: 900px) {
+    .card {
+        grid-template-columns: 1fr;
+    }
+
+    .cover {
+        height: 200px;
+    }
+}

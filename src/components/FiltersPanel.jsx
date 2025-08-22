@@ -11,30 +11,7 @@ import { FEATURE_ICON_BY_KEY } from "../constants/featureIcons";
 const IconMap = FEATURE_ICON_BY_KEY.map;
 import styles from "./FiltersPanel.module.css";
 
-function Chip({ active, onClick, icon: Icon, label }) {
-  const className = [styles.chip, active ? styles.chipActive : ""]
-    .filter(Boolean)
-    .join(" ");
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={!!active}
-      title={label}
-      className={className}
-    >
-      {Icon ? (
-        <Icon
-          className={styles.chipIcon}
-          width={18}
-          height={18}
-          aria-hidden="true"
-        />
-      ) : null}
-      <span>{label}</span>
-    </button>
-  );
-}
+import Chip from "./Chip";
 
 export default function FiltersPanel() {
   const dispatch = useDispatch();
@@ -59,6 +36,12 @@ export default function FiltersPanel() {
     water: !!f.water,
     automatic: f.transmission === "automatic",
   });
+
+  const chipClasses = {
+    root: styles.chip,
+    active: styles.chipActive,
+    icon: styles.chipIcon,
+  };
 
   const EQUIPMENT = [
     { key: "AC", label: "AC", iconKey: "AC" },
@@ -134,6 +117,7 @@ export default function FiltersPanel() {
           </select>
         </div>
       </div>
+
       <div className={styles.sectionHead}>Filters</div>
 
       <div className={`${styles.sectionSubTitle} ${styles.sectionUnderline}`}>
@@ -147,8 +131,10 @@ export default function FiltersPanel() {
               key={key}
               label={label}
               icon={Icon}
+              variant="tile"
               active={!!features[key]}
               onClick={() => toggleFeature(key)}
+              classes={chipClasses}
             />
           );
         })}
@@ -165,8 +151,10 @@ export default function FiltersPanel() {
               key={value}
               label={label}
               icon={Icon}
+              variant="tile"
               active={form === value}
               onClick={() => setFrm(form === value ? "" : value)}
+              classes={chipClasses}
             />
           );
         })}

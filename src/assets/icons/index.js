@@ -15,3 +15,5 @@ export { default as IconGrid3x3 } from "./icon-grid-3x3.svg?react";
 export { default as IconShower } from "./icon-shower.svg?react";
 export { default as IconGrid1x2 } from "./icon-layout-sidebar-left.svg?react";
 export { default as IconMap } from "./icon-map.svg?react";
+export { default as IconFuel } from "./icon-fuel.svg?react";
+export { default as IconRadio } from "./icon-radio.svg?react"

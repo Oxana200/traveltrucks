@@ -9,7 +9,9 @@ export default function Header() {
   return (
     <header role="banner" className={styles.header}>
       <div className={styles.container}>
-        <span className={styles.brand}>Travel<span className={styles.brandEnd}>Trucks</span></span>
+        <span className={styles.brand}>
+          Travel<span className={styles.brandEnd}>Trucks</span>
+        </span>
 
         <nav role="navigation" aria-label="Primary navigation" className={styles.nav}>
           <ul className={styles.navList}>
@@ -19,7 +21,8 @@ export default function Header() {
               </NavLink>
             </li>
             <li>
-              <NavLink to="/catalog" className={navLinkClassName}>
+              {/* ✅ додано end */}
+              <NavLink to="/catalog" end className={navLinkClassName}>
                 Catalog
               </NavLink>
             </li>
