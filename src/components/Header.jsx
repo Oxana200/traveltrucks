@@ -1,40 +1,25 @@
-import { Link, NavLink } from "react-router-dom";
+// Header.jsx
+import { NavLink } from "react-router-dom";
+import styles from "./Header.module.css";
 
-const navLinkStyle = ({ isActive }) => ({
-  textDecoration: "none",
-  padding: "8px 12px",
-  fontWeight: isActive ? 700 : 500,
-});
+const navLinkClassName = ({ isActive }) =>
+  [styles.navLink, isActive ? styles.navLinkActive : ""].filter(Boolean).join(" ");
 
 export default function Header() {
   return (
-    <header role="banner" style={{ padding: "12px 20px" }}>
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 24,
-          maxWidth: 1200,
-          margin: "0 auto",
-        }}
-      >
-        <Link
-          to="/"
-          aria-label="TravelTrucks — Home"
-          style={{ textDecoration: "none", fontWeight: 800, fontSize: 20 }}
-        >
-          TravelTrucks
-        </Link>
+    <header role="banner" className={styles.header}>
+      <div className={styles.container}>
+        <span className={styles.brand}>Travel<span className={styles.brandEnd}>Trucks</span></span>
 
-        <nav role="navigation" aria-label="Primary navigation" style={{ marginLeft: "auto" }}>
-          <ul style={{ display: "flex", gap: 12, listStyle: "none", margin: 0, padding: 0 }}>
+        <nav role="navigation" aria-label="Primary navigation" className={styles.nav}>
+          <ul className={styles.navList}>
             <li>
-              <NavLink to="/" end style={navLinkStyle}>
+              <NavLink to="/" end className={navLinkClassName}>
                 Home
               </NavLink>
             </li>
             <li>
-              <NavLink to="/catalog" style={navLinkStyle}>
+              <NavLink to="/catalog" className={navLinkClassName}>
                 Catalog
               </NavLink>
             </li>

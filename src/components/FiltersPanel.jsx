@@ -1,11 +1,40 @@
-import { useState, useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { setLocation, setForm, setFeature } from "../features/filters/filtersSlice";
+import {
+  setLocation,
+  setForm,
+  setFeature,
+} from "../features/filters/filtersSlice";
 import { resetAndFetchCampers } from "../features/campers/campersSlice";
 import { CITIES, toLocation } from "../constants/cities";
 import { FEATURE_ICON_BY_KEY } from "../constants/featureIcons";
+const IconMap = FEATURE_ICON_BY_KEY.map;
+import styles from "./FiltersPanel.module.css";
 
-const featureKeys = ["AC","bathroom","kitchen","TV","radio","refrigerator","microwave","gas","water"];
+function Chip({ active, onClick, icon: Icon, label }) {
+  const className = [styles.chip, active ? styles.chipActive : ""]
+    .filter(Boolean)
+    .join(" ");
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={!!active}
+      title={label}
+      className={className}
+    >
+      {Icon ? (
+        <Icon
+          className={styles.chipIcon}
+          width={18}
+          height={18}
+          aria-hidden="true"
+        />
+      ) : null}
+      <span>{label}</span>
+    </button>
+  );
+}
 
 export default function FiltersPanel() {
   const dispatch = useDispatch();
@@ -18,15 +47,57 @@ export default function FiltersPanel() {
   }, [f.location]);
 
   const [city, setCity] = useState(initialCity);
-  const [form, setFrm] = useState(f.form);
-  const [features, setFeatures] = useState(
-    featureKeys.reduce((acc, k) => ({ ...acc, [k]: !!f[k] }), {})
-  );
+  const [form, setFrm] = useState(f.form || "");
+  const [features, setFeatures] = useState({
+    AC: !!f.AC,
+    bathroom: !!f.bathroom,
+    kitchen: !!f.kitchen,
+    TV: !!f.TV,
+    refrigerator: !!f.refrigerator,
+    microwave: !!f.microwave,
+    gas: !!f.gas,
+    water: !!f.water,
+    automatic: f.transmission === "automatic",
+  });
+
+  const EQUIPMENT = [
+    { key: "AC", label: "AC", iconKey: "AC" },
+    { key: "automatic", label: "Automatic", iconKey: "transmission" },
+    { key: "kitchen", label: "Kitchen", iconKey: "kitchen" },
+    { key: "TV", label: "TV", iconKey: "TV" },
+    { key: "bathroom", label: "Bathroom", iconKey: "bathroom" },
+  ];
+
+  const VEHICLE_TYPES = [
+    { value: "panelTruck", label: "Van" },
+    { value: "fullyIntegrated", label: "Fully Integrated" },
+    { value: "alcove", label: "Alcove" },
+  ];
+
+  const toggleFeature = (key) => setFeatures((p) => ({ ...p, [key]: !p[key] }));
 
   const apply = () => {
     dispatch(setLocation(toLocation(city)));
-    dispatch(setForm(form));
-    featureKeys.forEach((k) => dispatch(setFeature({ key: k, value: !!features[k] })));
+    dispatch(setForm(form || ""));
+    const BOOL_KEYS = [
+      "AC",
+      "bathroom",
+      "kitchen",
+      "TV",
+      "refrigerator",
+      "microwave",
+      "gas",
+      "water",
+    ];
+    BOOL_KEYS.forEach((k) =>
+      dispatch(setFeature({ key: k, value: !!features[k] }))
+    );
+    dispatch(
+      setFeature({
+        key: "transmission",
+        value: features.automatic ? "automatic" : "",
+      })
+    );
     dispatch(resetAndFetchCampers());
   };
 
@@ -38,51 +109,73 @@ export default function FiltersPanel() {
   };
 
   return (
-    <div onKeyDown={onKeyDown}>
-      <div>
-        <label>
-          Location:&nbsp;
-          <select value={city} onChange={(e) => setCity(e.target.value)}>
+    <div onKeyDown={onKeyDown} className={styles.panel}>
+      <div className={styles.block}>
+        <div className={styles.sectionHead}>Location</div>
+
+        <div className={styles.selectField}>
+          <IconMap
+            className={styles.selectIcon}
+            width={18}
+            height={18}
+            aria-hidden="true"
+          />
+          <select
+            value={city}
+            onChange={(e) => setCity(e.target.value)}
+            className={styles.select}
+          >
             <option value="">Any</option>
             {CITIES.map((c) => (
-              <option key={c} value={c}>{c}</option>
+              <option key={c} value={c}>
+                {c}
+              </option>
             ))}
           </select>
-        </label>
+        </div>
       </div>
+      <div className={styles.sectionHead}>Filters</div>
 
-      <div>
-        <label>
-          Form:&nbsp;
-          <select value={form} onChange={(e) => setFrm(e.target.value)}>
-            <option value="">Any</option>
-            <option value="panelTruck">panelTruck</option>
-            <option value="fullyIntegrated">fullyIntegrated</option>
-            <option value="alcove">alcove</option>
-          </select>
-        </label>
+      <div className={`${styles.sectionSubTitle} ${styles.sectionUnderline}`}>
+        Vehicle equipment
       </div>
-
-      <fieldset>
-        <legend>Features</legend>
-        {featureKeys.map((k) => {
-          const Icon = FEATURE_ICON_BY_KEY[k];
+      <div className={styles.chips}>
+        {EQUIPMENT.map(({ key, label, iconKey }) => {
+          const Icon = FEATURE_ICON_BY_KEY[iconKey];
           return (
-            <label key={k} style={{ marginRight: 8 }}>
-              <input
-                type="checkbox"
-                checked={!!features[k]}
-                onChange={(e) => setFeatures((p) => ({ ...p, [k]: e.target.checked }))}
-              />{" "}
-              {Icon ? <Icon width={16} height={16} aria-hidden="true" /> : null}{" "}
-              {k}
-            </label>
+            <Chip
+              key={key}
+              label={label}
+              icon={Icon}
+              active={!!features[key]}
+              onClick={() => toggleFeature(key)}
+            />
           );
         })}
-      </fieldset>
+      </div>
 
-      <div style={{ marginTop: 8 }}>
-        <button onClick={apply}>Search</button>
+      <div className={`${styles.sectionSubTitle} ${styles.sectionUnderline}`}>
+        Vehicle type
+      </div>
+      <div className={styles.chips}>
+        {VEHICLE_TYPES.map(({ value, label }) => {
+          const Icon = FEATURE_ICON_BY_KEY[value] || null;
+          return (
+            <Chip
+              key={value}
+              label={label}
+              icon={Icon}
+              active={form === value}
+              onClick={() => setFrm(form === value ? "" : value)}
+            />
+          );
+        })}
+      </div>
+
+      <div className={styles.actions}>
+        <button type="button" onClick={apply} className={styles.searchBtn}>
+          Search
+        </button>
       </div>
     </div>
   );

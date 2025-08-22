@@ -1,8 +1,10 @@
+import styles from "./EmptyState.module.css";
+
 export default function EmptyState({ title = "Нічого не знайдено", hint }) {
   return (
-    <div role="status" aria-live="polite">
-      <strong>{title}</strong>
-      {hint ? <div style={{ opacity: 0.7 }}>{hint}</div> : null}
+    <div role="status" aria-live="polite" className={styles.empty}>
+      <strong className={styles.title}>{title}</strong>
+      {hint ? <div className={styles.hint}>{hint}</div> : null}
     </div>
   );
 }

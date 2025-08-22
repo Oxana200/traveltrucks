@@ -8,6 +8,7 @@ import Loader from "../components/Loader";
 import EmptyState from "../components/EmptyState";
 import { cancelList } from "../api/requestControllers";
 import CoverImage from "../components/CoverImage";
+import styles from "./CatalogPage.module.css";
 
 export default function CatalogPage() {
   const dispatch = useDispatch();
@@ -24,43 +25,51 @@ export default function CatalogPage() {
   const isEmpty = !list.length && (status === "succeeded" || status === "idle");
 
   return (
-    <div>
-      <h2>Catalog</h2>
+    <main className={styles.page}>
+      <div className={styles.layout}>
+        <aside className={styles.sidebar} aria-label="Filters">
+          <FiltersPanel />
+        </aside>
 
-      <FiltersPanel />
+        <section className={styles.content} aria-label="Catalog results">
+          {isLoading && (
+            <div className={styles.centerRow}>
+              <Loader />
+            </div>
+          )}
 
-      {isLoading && <Loader />}
+          {isEmpty && !isLoading && (
+            <EmptyState title="Нічого не знайдено" hint="Змініть фільтри або локацію." />
+          )}
 
-      {isEmpty && !isLoading && (
-        <EmptyState title="Нічого не знайдено" hint="Змініть фільтри або локацію." />
-      )}
+          {error && status === "failed" && (
+            <div role="alert" className={styles.error}>
+              Помилка: {error}
+            </div>
+          )}
 
-      {error && status === "failed" && (
-        <div role="alert" style={{ color: "crimson" }}>
-          Помилка: {error}
-        </div>
-      )}
+          {!!list.length && (
+            <ul className={styles.grid}>
+              {list.map((c) => (
+                <li key={c.id} className={styles.item}>
+                  <CoverImage camper={c} width={260} height={180} />
+                  <CamperCard camper={c} />
+                </li>
+              ))}
+            </ul>
+          )}
 
-      {!!list.length && (
-        <ul>
-          {list.map((c) => (
-            <li key={c.id}>
-              {/* Обкладинка з першої доступної фотки або фолбек */}
-              <CoverImage camper={c} width={260} height={180} />
-
-              {/* Твоя існуюча картка з кнопками / лінками */}
-              <CamperCard camper={c} />
-            </li>
-          ))}
-        </ul>
-      )}
-
-      {hasMore && (
-        <LoadMoreButton
-          disabled={isLoadingMore}
-          onClick={() => dispatch(loadMoreCampers())}
-        />
-      )}
-    </div>
+          {hasMore && (
+            <div className={styles.centerRow}>
+              <LoadMoreButton
+                disabled={isLoadingMore}
+                onClick={() => dispatch(loadMoreCampers())}
+              />
+            </div>
+          )}
+        </section>
+      </div>
+    </main>
   );
 }
+
