@@ -1,4 +1,3 @@
-// src/pages/CamperDetailsPage.jsx
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useParams, useLocation } from "react-router-dom";
@@ -52,7 +51,6 @@ export default function CamperDetailsPage() {
     (typeof camper.reviewsCount === "number" ? camper.reviewsCount : null) ??
     (Array.isArray(camper.reviews) ? camper.reviews.length : 0);
 
-  // Опис траку/кемпера (джерела не чіпаємо верстку фото)
   const description =
     camper?.description ??
     camper?.about ??
@@ -72,7 +70,6 @@ export default function CamperDetailsPage() {
             rating={camper.rating}
             reviewsCount={reviewsCount}
             location={camper.location}
-            // linkToReviews="#reviews"
           />
         </div>
 
@@ -102,7 +99,6 @@ export default function CamperDetailsPage() {
         </section>
       )}
 
-      {/* ⬇️ Новий блок опису ПІД галереєю, ПЕРЕД табами */}
       {description ? (
         <section className={styles.descSection}>
           <p className={styles.descText}>{description}</p>
@@ -138,7 +134,6 @@ export default function CamperDetailsPage() {
         </button>
       </nav>
 
-      {/* FEATURES */}
       <section
         id="features"
         role="tabpanel"
@@ -158,7 +153,6 @@ export default function CamperDetailsPage() {
         </div>
       </section>
 
-      {/* REVIEWS */}
       <section
         id="reviews"
         role="tabpanel"

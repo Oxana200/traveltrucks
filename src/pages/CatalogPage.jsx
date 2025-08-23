@@ -7,7 +7,6 @@ import LoadMoreButton from "../components/LoadMoreButton";
 import Loader from "../components/Loader";
 import EmptyState from "../components/EmptyState";
 import { cancelList } from "../api/requestControllers";
-// ❌ Прибрано: import CoverImage from "../components/CoverImage";
 import styles from "./CatalogPage.module.css";
 
 export default function CatalogPage() {
@@ -52,7 +51,6 @@ export default function CatalogPage() {
             <ul className={styles.grid} role="list">
               {list.map((c) => (
                 <li key={c.id} className={styles.item}>
-                  {/* ❌ Прибрано зовнішнє зображення */}
                   <CamperCard camper={c} />
                 </li>
               ))}

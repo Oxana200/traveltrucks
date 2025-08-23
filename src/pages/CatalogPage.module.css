@@ -1,8 +1,6 @@
 .page {
     max-width: 1440px;
-    padding-top: 47px;
-    padding-bottom: 52px;
-    padding-left: 64px;
+    padding: 47px 0 52px 64px;
 }
 
 .layout {
@@ -33,7 +31,6 @@
     margin-top: 24px;
 }
 
-/* Повідомлення про помилку */
 .error {
     color: #b42318;
     background: #ffefef;

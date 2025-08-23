@@ -1,4 +1,3 @@
-// HeroBanner.jsx
 import { Link } from "react-router-dom";
 import hero1x from "../assets/images/hero.webp";
 import hero2x from "../assets/images/hero-2x.webp";

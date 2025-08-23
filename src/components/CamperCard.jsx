@@ -1,10 +1,9 @@
-// src/components/CamperCard.jsx
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { Fragment } from "react";
 
 import Chip from "./Chip";
-import MetaInfo from "./MetaInfo"; // ✅ мета-блок (рейтинг + reviews + локація)
+import MetaInfo from "./MetaInfo";
 
 import { formatPrice } from "../utils/formatPrice";
 import { FEATURE_ICON_BY_KEY } from "../constants/featureIcons";
@@ -13,7 +12,6 @@ import { toggleFavorite } from "../features/favorites/favoritesSlice";
 
 import styles from "./CamperCard.module.css";
 
-// ---- налаштування/хелпери ----
 const BOOLEAN_FEATURE_KEYS = [
   "AC", "bathroom", "kitchen", "TV", "radio",
   "refrigerator", "microwave", "gas", "water",
@@ -50,14 +48,12 @@ const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 function buildChips(camper, filters) {
   const chips = [];
 
-  // обраний тип кузова
   const selectedForm = filters?.form || "";
   if (selectedForm && camper.form === selectedForm) {
     const Icon = FEATURE_ICON_BY_KEY[selectedForm] || null;
     chips.push({ key: selectedForm, label: VEHICLE_TYPE_LABEL[selectedForm], Icon });
   }
 
-  // обрані boolean-фічі
   const selectedBooleanKeys = BOOLEAN_FEATURE_KEYS.filter((k) => !!filters?.[k]);
   selectedBooleanKeys.forEach((k) => {
     if (camper[k]) {
@@ -66,13 +62,11 @@ function buildChips(camper, filters) {
     }
   });
 
-  // трансмісія з фільтра
   if (filters?.transmission === "automatic" && camper.transmission === "automatic") {
     const Icon = FEATURE_ICON_BY_KEY.transmission || null;
     chips.push({ key: "transmission", label: FEATURE_LABEL_BY_KEY.transmission, Icon });
   }
 
-  // fallback (іконки теж підтягуємо)
   if (chips.length === 0) {
     if (camper.transmission) {
       const Icon = FEATURE_ICON_BY_KEY.transmission || null;
@@ -83,7 +77,7 @@ function buildChips(camper, filters) {
       chips.push({ key: "transmission", label, Icon });
     }
     if (camper.engine) {
-      const v = String(camper.engine).toLowerCase(); // petrol|diesel|electric...
+      const v = String(camper.engine).toLowerCase();
       const EngineIcon = FEATURE_ICON_BY_KEY[v] || FEATURE_ICON_BY_KEY.engine || null;
       chips.push({ key: "engine", label: cap(v), Icon: EngineIcon });
     }
@@ -99,25 +93,20 @@ function buildChips(camper, filters) {
   return chips.slice(0, 4);
 }
 
-// ---- компонент ----
 export default function CamperCard({ camper }) {
   const { id, name, price, rating, location, description, gallery = [] } = camper || {};
   const dispatch = useDispatch();
 
-  // favorites
   const favState = useSelector((s) => s.favorites?.ids ?? s.favorites ?? []);
   const isFav = Array.isArray(favState) ? favState.includes(id) : !!favState[id];
   const onToggleFav = () => dispatch(toggleFavorite(id));
 
-  // фільтри
   const filters = useSelector((s) => s.filters || {});
   const chips = buildChips(camper, filters);
 
-  // серце (fallback на IconHeart)
   const HeartLine = IconHeartLine || IconHeart;
   const HeartFill = IconHeartFill || IconHeart;
 
-  // одне фото (перше з gallery або плейсхолдер)
   const placeholder = "https://placehold.co/320x240?text=No+image";
   const coverItem = Array.isArray(gallery) ? gallery[0] : gallery;
   const coverSrc =
@@ -127,7 +116,6 @@ export default function CamperCard({ camper }) {
     coverItem?.url ||
     placeholder;
 
-  // відгуки: reviewsCount -> довжина reviews -> 0
   const reviewsTotal =
     (typeof camper.reviewsCount === "number" ? camper.reviewsCount : null) ??
     (Array.isArray(camper.reviews) ? camper.reviews.length : 0);
@@ -159,7 +147,6 @@ export default function CamperCard({ camper }) {
           </div>
         </header>
 
-        {/* ✅ перевикористовуємо MetaInfo */}
         <MetaInfo
           rating={rating}
           reviewsCount={reviewsTotal}
@@ -177,7 +164,6 @@ export default function CamperCard({ camper }) {
                 <li className={styles.tagItem}>
                   <Chip variant="pill" label={label} icon={Icon} interactive={false} />
                 </li>
-                {/* Перенос після 3-го елемента (тобто 4-й піде вниз) */}
                 {i === 2 && <li className={styles.break} aria-hidden="true" />}
               </Fragment>
             ))}

@@ -1,7 +1,5 @@
-// src/components/DetailsBlock.jsx
 import styles from "./DetailsBlock.module.css";
 
-// Невибагливо форматуємо одиниці (опційно)
 const withUnit = (val, unit) => {
   if (val == null) return "";
   const s = String(val).trim();

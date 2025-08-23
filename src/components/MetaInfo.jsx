@@ -9,7 +9,7 @@ function formatLocationDisplay(raw) {
   if (!raw) return "";
   const parts = String(raw).split(",").map(p => p.trim()).filter(Boolean);
   if (parts.length >= 2) {
-    const [country, city] = parts; // у ваших даних "Country, City"
+    const [country, city] = parts;
     return `${city}, ${country}`;
   }
   return raw;
@@ -19,7 +19,7 @@ export default function MetaInfo({
   rating = 0,
   reviewsCount = 0,
   location = "",
-  linkToReviews = "",   // напр. `/catalog/123#reviews`; якщо порожньо — буде просто span
+  linkToReviews = "", 
   className = "",
 }) {
   const cls = [styles.meta, className].filter(Boolean).join(" ");

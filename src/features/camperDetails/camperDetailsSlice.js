@@ -10,7 +10,7 @@ const isCanceled = (err) =>
 export const fetchCamperById = createAsyncThunk(
     "camperDetails/fetchById",
     async (id) => {
-        const signal = createDetailsSignal(); // скасує попередній запит деталей
+        const signal = createDetailsSignal();
         const data = await getCamperById(id, { signal });
         return data;
     }

@@ -1,8 +1,6 @@
-// src/components/Reviews.jsx
 import { useMemo } from "react";
 import styles from "./Reviews.module.css";
 
-// ── читання рейтингу незалежно від назви поля ────────────────────────────────
 function readRating(r) {
   const candidates = [
     r?.rating, r?.stars, r?.score, r?.value,
@@ -22,14 +20,12 @@ function readRating(r) {
   let v = Number(raw);
   if (!isFinite(v)) v = 0;
 
-  // нормалізуємо до шкали 0..5
   if (v > 5 && v <= 10) v = v / 2;
   if (v > 10 && v <= 100) v = v / 20;
 
   return Math.max(0, Math.min(5, v));
 }
 
-// простий pick для інших полів
 const pick = (obj, ...keys) => {
   for (const k of keys) {
     const v = obj?.[k];
@@ -38,7 +34,6 @@ const pick = (obj, ...keys) => {
   return "";
 };
 
-// детерміновано-рандомний колір аватарки з рядка (HSL)
 function colorFromString(str) {
   const s = String(str || "");
   let hash = 0;
@@ -47,7 +42,6 @@ function colorFromString(str) {
   return `hsl(${hue} 70% 40%)`;
 }
 
-// ⭐ подвійний шар: сірі знизу, жовті зверху з width по рейтингу
 function Stars({ value = 0 }) {
   let v = Number(value);
   if (!isFinite(v)) v = 0;
@@ -56,8 +50,8 @@ function Stars({ value = 0 }) {
   v = Math.max(0, Math.min(5, v));
 
   const pct = (v / 5) * 100;
-  const t = v / 5;                 // 0..1
-  const light = 42 + 18 * t;       // інтенсивність жовтого
+  const t = v / 5;                 
+  const light = 42 + 18 * t;       
   const starOn = `hsl(45 100% ${light}%)`;
 
   return (
@@ -97,7 +91,7 @@ export default function Reviews({ camper }) {
         {list.map((r, i) => {
           const name = pick(r, "reviewer_name", "author", "user", "name");
           const text = pick(r, "comment", "text", "message", "body", "review");
-          const rating = readRating(r); // ✅ головне виправлення
+          const rating = readRating(r); 
 
           return (
             <li key={r.id ?? i} className={styles.item}>

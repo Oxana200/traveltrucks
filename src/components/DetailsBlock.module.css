@@ -20,32 +20,28 @@
 .grid {
     display: grid;
     gap: 24px;
-    /* вертикальні інтервали між рядками */
     margin: 0;
 }
 
 .row {
     display: grid;
     grid-template-columns: 1fr auto;
-    /* назва тягнеться, значення по контенту */
     align-items: center;
     column-gap: 24px;
 }
 
-.term {
+.term,
+.desc {
     margin: 0;
-    /* скидаємо дефолти dt */
     font-size: 16px;
     line-height: 1.5;
-    font-weight: 600;
     color: #101828;
 }
 
+.term {
+    font-weight: 600;
+}
+
 .desc {
-    margin: 0;
-    /* скидаємо дефолти dd */
-    font-size: 16px;
-    line-height: 1.5;
-    color: #101828;
     text-align: right;
 }

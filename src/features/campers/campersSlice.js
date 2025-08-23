@@ -4,7 +4,6 @@ import { createListSignal } from "../../api/requestControllers";
 
 const PAGE_SIZE = 12;
 
-// Допоміжна перевірка на скасування (Axios + AbortController)
 const isCanceled = (err) =>
     err?.name === "CanceledError" ||
     err?.message === "canceled" ||
@@ -15,9 +14,9 @@ export const resetAndFetchCampers = createAsyncThunk(
     async (_, { getState }) => {
         const { filters } = getState();
         const page = 1;
-        const signal = createListSignal(); // скасовує попередній запит списку
+        const signal = createListSignal();
         const data = await getCampers({ page, limit: PAGE_SIZE, filters, signal });
-        return { data, page }; // масив
+        return { data, page };
     }
 );
 
@@ -26,14 +25,14 @@ export const loadMoreCampers = createAsyncThunk(
     async (_, { getState }) => {
         const { campers, filters } = getState();
         const nextPage = campers.page + 1;
-        const signal = createListSignal(); // скасовує попередній/паралельний "load more"
+        const signal = createListSignal();
         const data = await getCampers({
             page: nextPage,
             limit: campers.limit,
             filters,
             signal,
         });
-        return { data, page: nextPage }; // масив
+        return { data, page: nextPage };
     }
 );
 
@@ -42,7 +41,7 @@ const initialState = {
     page: 1,
     limit: PAGE_SIZE,
     hasMore: true,
-    status: "idle", // idle | loading | loadingMore | succeeded | failed
+    status: "idle",
     error: null,
 };
 
@@ -60,7 +59,6 @@ const campersSlice = createSlice({
     },
     extraReducers: (builder) => {
         builder
-            // перше завантаження (зі скиданням)
             .addCase(resetAndFetchCampers.pending, (s) => {
                 s.status = "loading";
                 s.error = null;
@@ -74,7 +72,6 @@ const campersSlice = createSlice({
             })
             .addCase(resetAndFetchCampers.rejected, (s, a) => {
                 if (isCanceled(a.error)) {
-                    // якщо скасовано — не вважаємо це помилкою
                     s.status = "idle";
                     return;
                 }
@@ -82,7 +79,6 @@ const campersSlice = createSlice({
                 s.error = a.error?.message || "Failed to load campers";
             })
 
-            // догрузка
             .addCase(loadMoreCampers.pending, (s) => {
                 s.status = "loadingMore";
                 s.error = null;

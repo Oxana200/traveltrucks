@@ -4,7 +4,6 @@ const featureKeys = [
     "AC", "bathroom", "kitchen", "TV", "radio", "refrigerator", "microwave", "gas", "water",
 ];
 
-// Нормалізує відповідь до масиву
 const toArray = (data) => {
     if (Array.isArray(data)) return data;
     if (data && Array.isArray(data.items)) return data.items;
@@ -24,18 +23,18 @@ export async function getCampers({ page, limit, filters, signal } = {}) {
 
     try {
         const { data } = await api.get(`/campers?${params.toString()}`, { signal });
-        return toArray(data);                          // успішно -> масив
+        return toArray(data);
     } catch (err) {
-        if (isCanceled(err)) throw err;                // скасовано -> хай летить
-        if (err?.response?.status === 404) return []; // "нічого не знайдено"
-        throw err;                                     // інші помилки
+        if (isCanceled(err)) throw err;
+        if (err?.response?.status === 404) return [];
+        throw err;
     }
 }
 
 export async function getCamperById(id, { signal } = {}) {
     try {
         const { data } = await api.get(`/campers/${id}`, { signal });
-        return data;                                   // об'єкт
+        return data;
     } catch (err) {
         if (isCanceled(err)) throw err;
         if (err?.response?.status === 404) return null;

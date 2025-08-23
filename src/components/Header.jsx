@@ -1,4 +1,3 @@
-// Header.jsx
 import { NavLink } from "react-router-dom";
 import styles from "./Header.module.css";
 
@@ -7,7 +6,7 @@ const navLinkClassName = ({ isActive }) =>
 
 export default function Header() {
   return (
-    <header role="banner" className={styles.header}>
+    <header className={styles.header}>
       <div className={styles.container}>
         <span className={styles.brand}>
           Travel<span className={styles.brandEnd}>Trucks</span>
@@ -21,7 +20,6 @@ export default function Header() {
               </NavLink>
             </li>
             <li>
-              {/* ✅ додано end */}
               <NavLink to="/catalog" end className={navLinkClassName}>
                 Catalog
               </NavLink>

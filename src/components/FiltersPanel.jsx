@@ -34,14 +34,8 @@ export default function FiltersPanel() {
     microwave: !!f.microwave,
     gas: !!f.gas,
     water: !!f.water,
-    automatic: f.transmission === "automatic",
+    automatic: !!f.automatic || f.transmission === "automatic",
   });
-
-  const chipClasses = {
-    root: styles.chip,
-    active: styles.chipActive,
-    icon: styles.chipIcon,
-  };
 
   const EQUIPMENT = [
     { key: "AC", label: "AC", iconKey: "AC" },
@@ -57,7 +51,8 @@ export default function FiltersPanel() {
     { value: "alcove", label: "Alcove" },
   ];
 
-  const toggleFeature = (key) => setFeatures((p) => ({ ...p, [key]: !p[key] }));
+  const toggleFeature = (key) =>
+    setFeatures((p) => ({ ...p, [key]: !p[key] }));
 
   const apply = () => {
     dispatch(setLocation(toLocation(city)));
@@ -134,7 +129,6 @@ export default function FiltersPanel() {
               variant="tile"
               active={!!features[key]}
               onClick={() => toggleFeature(key)}
-              classes={chipClasses}
             />
           );
         })}
@@ -154,7 +148,6 @@ export default function FiltersPanel() {
               variant="tile"
               active={form === value}
               onClick={() => setFrm(form === value ? "" : value)}
-              classes={chipClasses}
             />
           );
         })}

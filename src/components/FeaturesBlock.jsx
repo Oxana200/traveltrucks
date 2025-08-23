@@ -19,11 +19,9 @@ const LABEL = {
 
 const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 
-// Безпечно читаємо значення з можливих місць
 const getVal = (camper, key) =>
   camper?.[key] ?? camper?.features?.[key] ?? camper?.specs?.[key];
 
-// Чи «увімкнена» фіча
 const isOn = (v) => {
   if (v === undefined || v === null) return false;
   if (typeof v === "boolean") return v;
@@ -40,14 +38,12 @@ export default function FeaturesBlock({ camper, breakAfter = null }) {
 
   const chips = [];
 
-  // 1) boolean-фічі лише ті, що реально присутні
   ORDER.forEach((k) => {
     if (isOn(getVal(camper, k))) {
       chips.push({ key: k, label: LABEL[k] || cap(k), Icon: FEATURE_ICON_BY_KEY[k] || null });
     }
   });
 
-  // 2) трансмісія (лише якщо є значення)
   const transmission = getVal(camper, "transmission");
   if (transmission) {
     const txt = String(transmission);
@@ -59,10 +55,9 @@ export default function FeaturesBlock({ camper, breakAfter = null }) {
     });
   }
 
-  // 3) тип пального
   const engine = getVal(camper, "engine");
   if (engine) {
-    const v = String(engine).toLowerCase(); // petrol | diesel | electric | ...
+    const v = String(engine).toLowerCase();
     chips.push({
       key: "engine",
       label: cap(v),

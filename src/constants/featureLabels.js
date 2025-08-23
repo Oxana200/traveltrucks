@@ -9,7 +9,6 @@ export const FEATURE_LABEL_BY_KEY = {
     gas: "Gas",
     water: "Water",
 
-    // vehicle types
     panelTruck: "Van",
     fullyIntegrated: "Fully Integrated",
     alcove: "Alcove",

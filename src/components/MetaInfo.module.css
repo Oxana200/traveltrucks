@@ -3,7 +3,6 @@
     height: 16px;
     flex: 0 0 16px;
     color: #ffc531;
-    /* якщо іконка підтримує currentColor */
 }
 
 .ratingLink {
@@ -26,7 +25,6 @@
     height: 16px;
     flex: 0 0 16px;
     color: currentColor;
-    /* SVG має підтримувати currentColor */
 }
 
 .locationText {
@@ -35,7 +33,6 @@
     white-space: nowrap;
     min-width: 0;
 }
-
 
 .meta {
     display: flex;

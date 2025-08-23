@@ -1,10 +1,5 @@
-// components/Chip.jsx
 import styles from "./Chip.module.css";
 
-/**
- * variant: "tile" | "pill"
- * interactive: коли false — рендеримо <span>, курсор звичайний
- */
 export default function Chip({
   active = false,
   onClick,
@@ -27,7 +22,7 @@ export default function Chip({
   const Tag = interactive ? "button" : "span";
   const interactiveProps = interactive
     ? { type: "button", onClick, "aria-pressed": !!active, title: label }
-    : { "aria-label": label };
+    : {};
 
   return (
     <Tag className={root} {...interactiveProps}>

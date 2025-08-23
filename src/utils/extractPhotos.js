@@ -1,4 +1,3 @@
-// utils/extractPhotos.js
 const pickUrl = (v) => {
     if (!v) return null;
     if (typeof v === "string") return v;
@@ -15,16 +14,12 @@ const toAbsolute = (u) => {
         const s = String(u).trim();
         if (!s) return null;
 
-        // дозволяємо data:/blob: як є
         if (/^(data|blob):/i.test(s)) return s;
 
-        // протокол-відносні //host/path
         if (/^\/\//.test(s)) return window ? `${window.location.protocol}${s}` : `https:${s}`;
 
-        // абсолютні http(s)
         if (/^https?:\/\//i.test(s)) return s;
 
-        // відносні /path або path — робимо абсолютними (у браузері)
         if (typeof window !== "undefined") {
             return new URL(s, document.baseURI || window.location.origin).toString();
         }
@@ -47,7 +42,6 @@ export const extractPhotos = (camper) => {
 
     const out = [];
 
-    // Типові назви полів-МАСИВІВ
     pushFromArray(camper.gallery, out);
     pushFromArray(camper.images, out);
     pushFromArray(camper.photos, out);
@@ -57,7 +51,6 @@ export const extractPhotos = (camper) => {
     pushFromArray(camper.assets, out);
     pushFromArray(camper.galleryPhotos, out);
 
-    // Вкладені структури
     if (camper.gallery && typeof camper.gallery === "object") {
         pushFromArray(camper.gallery.urls || camper.gallery.items || camper.gallery.list, out);
     }
@@ -68,13 +61,11 @@ export const extractPhotos = (camper) => {
         pushFromArray(camper.assets.images || camper.assets.photos, out);
     }
 
-    // Одиничні поля
     [camper.image, camper.img, camper.photo, camper.picture, camper.preview].forEach((v) => {
         const url = pickUrl(v);
         if (url) out.push(url);
     });
 
-    // Нормалізація, фільтрація, унікальність
     const normalized = out
         .map(toAbsolute)
         .filter(Boolean)

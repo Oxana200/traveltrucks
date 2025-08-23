@@ -1,11 +1,10 @@
 import { useState } from "react";
 import DatePicker from "react-datepicker";
 import { uk } from "date-fns/locale";
-import { format } from "date-fns";                 // важливо: імпорт format
+import { format } from "date-fns";             
 import toast from "react-hot-toast";
 import styles from "./BookingForm.module.css";
 
-// ISO: YYYY-MM-DD
 const toISODate = (d) => {
   if (!(d instanceof Date)) return "";
   const y = d.getFullYear();
@@ -37,8 +36,6 @@ export default function BookingForm({ camper }) {
       comment: comment.trim(),
     };
 
-    // TODO: надіслати payload на бекенд
-    // console.debug("booking payload:", payload);
     toast.success("Бронювання успішне");
 
     setName("");
@@ -93,10 +90,10 @@ export default function BookingForm({ camper }) {
             dateFormat="dd.MM.yyyy"
             minDate={today}
             placeholderText="Booking date*"
-            className={styles.input}                /* інпут стилізується як звичайне поле */
+            className={styles.input}                
             popperPlacement="bottom-start"
-            calendarClassName={styles.dp}           /* клас на корені календаря */
-            popperClassName={styles.dpPopper}       /* клас на поппері */
+            calendarClassName={styles.dp}           
+            popperClassName={styles.dpPopper}      
             renderCustomHeader={({
               date,
               decreaseMonth,

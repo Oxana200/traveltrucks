@@ -16,7 +16,6 @@ export default function CoverImage({ camper, width = 240, height = 160 }) {
       loading="lazy"
       referrerPolicy="no-referrer"
       onError={(e) => {
-        // якщо перший URL не працює — показуємо фолбек, інакше ховаємо
         if (src !== FALLBACK) e.currentTarget.src = FALLBACK;
         else e.currentTarget.style.display = "none";
       }}
