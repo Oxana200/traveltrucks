@@ -1,26 +1,117 @@
-// Відгуки: очікуємо, що у camper.reviews масив об'єктів
-// Поля можуть відрізнятись у твоєму бекенді — ми рендеримо обережно
+// src/components/Reviews.jsx
+import { useMemo } from "react";
+import styles from "./Reviews.module.css";
+
+// ── читання рейтингу незалежно від назви поля ────────────────────────────────
+function readRating(r) {
+  const candidates = [
+    r?.rating, r?.stars, r?.score, r?.value,
+    r?.reviewer_rating, r?.reviewerRate, r?.rate,
+    r?.reviewer?.rating, r?.ratingValue,
+  ];
+
+  let raw = candidates.find(
+    (v) => v !== undefined && v !== null && String(v).trim() !== ""
+  );
+
+  if (typeof raw === "string") {
+    const m = raw.match(/([\d.,]+)/);
+    raw = m ? parseFloat(m[1].replace(",", ".")) : NaN;
+  }
+
+  let v = Number(raw);
+  if (!isFinite(v)) v = 0;
+
+  // нормалізуємо до шкали 0..5
+  if (v > 5 && v <= 10) v = v / 2;
+  if (v > 10 && v <= 100) v = v / 20;
+
+  return Math.max(0, Math.min(5, v));
+}
+
+// простий pick для інших полів
+const pick = (obj, ...keys) => {
+  for (const k of keys) {
+    const v = obj?.[k];
+    if (v !== undefined && v !== null && String(v).trim() !== "") return v;
+  }
+  return "";
+};
+
+// детерміновано-рандомний колір аватарки з рядка (HSL)
+function colorFromString(str) {
+  const s = String(str || "");
+  let hash = 0;
+  for (let i = 0; i < s.length; i++) hash = (hash * 31 + s.charCodeAt(i)) | 0;
+  const hue = Math.abs(hash) % 360;
+  return `hsl(${hue} 70% 40%)`;
+}
+
+// ⭐ подвійний шар: сірі знизу, жовті зверху з width по рейтингу
 function Stars({ value = 0 }) {
-  const v = Math.max(0, Math.min(5, Number(value) || 0));
-  return <span aria-label={`rating ${v} of 5`}>{"★".repeat(v)}{"☆".repeat(5 - v)}</span>;
+  let v = Number(value);
+  if (!isFinite(v)) v = 0;
+  if (v > 5 && v <= 10) v = v / 2;
+  if (v > 10 && v <= 100) v = v / 20;
+  v = Math.max(0, Math.min(5, v));
+
+  const pct = (v / 5) * 100;
+  const t = v / 5;                 // 0..1
+  const light = 42 + 18 * t;       // інтенсивність жовтого
+  const starOn = `hsl(45 100% ${light}%)`;
+
+  return (
+    <span className={styles.stars} aria-label={`${v} / 5`} title={`${v} / 5`}>
+      <span className={styles.starsBase}>★★★★★</span>
+      <span className={styles.starsFill} style={{ width: `${pct}%`, color: starOn }}>
+        ★★★★★
+      </span>
+    </span>
+  );
+}
+
+function Avatar({ name }) {
+  const initial = (String(name || "?").trim().charAt(0) || "?").toUpperCase();
+  const color = useMemo(() => colorFromString(name), [name]);
+  return (
+    <div className={styles.avatar} style={{ "--avatarColor": color }} aria-hidden="true">
+      {initial}
+    </div>
+  );
 }
 
 export default function Reviews({ camper }) {
-  const reviews = Array.isArray(camper?.reviews) ? camper.reviews : [];
-  if (!reviews.length) return null;
+  const list = Array.isArray(camper?.reviews) ? camper.reviews : [];
+
+  if (!list.length) {
+    return (
+      <section className={styles.wrap}>
+        <p className={styles.empty}>No reviews yet.</p>
+      </section>
+    );
+  }
 
   return (
-    <section>
-      <h3>Reviews</h3>
-      <ul>
-        {reviews.map((r, idx) => (
-          <li key={r.id ?? idx}>
-            <p><strong>{r.reviewer_name || r.author || "Anonymous"}</strong></p>
-            <p><Stars value={r.rating || r.stars} /></p>
-            {r.comment || r.review ? <p>{r.comment || r.review}</p> : null}
-            {r.date ? <small>{r.date}</small> : null}
-          </li>
-        ))}
+    <section className={styles.wrap}>
+      <ul className={styles.list} role="list">
+        {list.map((r, i) => {
+          const name = pick(r, "reviewer_name", "author", "user", "name");
+          const text = pick(r, "comment", "text", "message", "body", "review");
+          const rating = readRating(r); // ✅ головне виправлення
+
+          return (
+            <li key={r.id ?? i} className={styles.item}>
+              <Avatar name={name} />
+              <div className={styles.content}>
+                <div className={styles.head}>
+                  <span className={styles.name}>{name || "Anonymous"}</span>
+                  <Stars value={rating} />
+                </div>
+                {text ? <p className={styles.text}>{text}</p> : null}
+              </div>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

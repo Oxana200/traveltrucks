@@ -1,0 +1,51 @@
+.block {
+    display: grid;
+    gap: 24px;
+    margin-top: 100px;
+}
+
+.title {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: #101828;
+}
+
+.divider {
+    height: 1px;
+    background: #e5e7eb;
+}
+
+.grid {
+    display: grid;
+    gap: 24px;
+    /* вертикальні інтервали між рядками */
+    margin: 0;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    /* назва тягнеться, значення по контенту */
+    align-items: center;
+    column-gap: 24px;
+}
+
+.term {
+    margin: 0;
+    /* скидаємо дефолти dt */
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 600;
+    color: #101828;
+}
+
+.desc {
+    margin: 0;
+    /* скидаємо дефолти dd */
+    font-size: 16px;
+    line-height: 1.5;
+    color: #101828;
+    text-align: right;
+}

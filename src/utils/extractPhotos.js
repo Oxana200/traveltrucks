@@ -1,49 +1,84 @@
-// Повертає масив унікальних http/https URL фотографій з об'єкта camper
+// utils/extractPhotos.js
+const pickUrl = (v) => {
+    if (!v) return null;
+    if (typeof v === "string") return v;
+    if (typeof v === "object") {
+        const candidate =
+            v.url || v.src || v.original || v.large || v.medium || v.thumb || v.thumbnail || v.image || v.href;
+        return typeof candidate === "string" ? candidate : null;
+    }
+    return null;
+};
+
+const toAbsolute = (u) => {
+    try {
+        const s = String(u).trim();
+        if (!s) return null;
+
+        // дозволяємо data:/blob: як є
+        if (/^(data|blob):/i.test(s)) return s;
+
+        // протокол-відносні //host/path
+        if (/^\/\//.test(s)) return window ? `${window.location.protocol}${s}` : `https:${s}`;
+
+        // абсолютні http(s)
+        if (/^https?:\/\//i.test(s)) return s;
+
+        // відносні /path або path — робимо абсолютними (у браузері)
+        if (typeof window !== "undefined") {
+            return new URL(s, document.baseURI || window.location.origin).toString();
+        }
+        return s;
+    } catch {
+        return null;
+    }
+};
+
 export const extractPhotos = (camper) => {
     if (!camper || typeof camper !== "object") return [];
 
-    const out = [];
-
-    const pushUrl = (v) => {
-        if (typeof v === "string") out.push(v);
-    };
-
-    const fromArray = (arr) => {
+    const pushFromArray = (arr, out) => {
         if (!Array.isArray(arr)) return;
         for (const item of arr) {
-            if (!item) continue;
-            if (typeof item === "string") {
-                pushUrl(item);
-            } else if (typeof item === "object") {
-                // найчастіші ключі в масиві об'єктів з картинками
-                pushUrl(item.url || item.src || item.original || item.large || item.thumb || item.thumbnail || item.image);
-            }
+            const url = pickUrl(item);
+            if (url) out.push(url);
         }
     };
 
-    // Типові назви полів-МАСИВІВ
-    fromArray(camper.gallery);
-    fromArray(camper.images);
-    fromArray(camper.photos);
-    fromArray(camper.pictures);
-    fromArray(camper.media);
-    fromArray(camper.thumbs);
+    const out = [];
 
-    // Вкладені структури на кшталт { gallery: { urls: [...] } }
+    // Типові назви полів-МАСИВІВ
+    pushFromArray(camper.gallery, out);
+    pushFromArray(camper.images, out);
+    pushFromArray(camper.photos, out);
+    pushFromArray(camper.pictures, out);
+    pushFromArray(camper.media, out);
+    pushFromArray(camper.thumbs, out);
+    pushFromArray(camper.assets, out);
+    pushFromArray(camper.galleryPhotos, out);
+
+    // Вкладені структури
     if (camper.gallery && typeof camper.gallery === "object") {
-        fromArray(camper.gallery.urls || camper.gallery.items || camper.gallery.list);
+        pushFromArray(camper.gallery.urls || camper.gallery.items || camper.gallery.list, out);
     }
     if (camper.media && typeof camper.media === "object") {
-        fromArray(camper.media.gallery || camper.media.images || camper.media.photos);
+        pushFromArray(camper.media.gallery || camper.media.images || camper.media.photos, out);
+    }
+    if (camper.assets && typeof camper.assets === "object") {
+        pushFromArray(camper.assets.images || camper.assets.photos, out);
     }
 
-    // Одиничні РЯДКИ з посиланням
-    pushUrl(camper.image);
-    pushUrl(camper.img);
-    pushUrl(camper.photo);
-    pushUrl(camper.picture);
+    // Одиничні поля
+    [camper.image, camper.img, camper.photo, camper.picture, camper.preview].forEach((v) => {
+        const url = pickUrl(v);
+        if (url) out.push(url);
+    });
 
-    // Фільтруємо лише справжні http(s)-URL і прибираємо дублікати
-    const urls = out.filter((u) => typeof u === "string" && /^https?:\/\//i.test(u));
-    return Array.from(new Set(urls));
+    // Нормалізація, фільтрація, унікальність
+    const normalized = out
+        .map(toAbsolute)
+        .filter(Boolean)
+        .filter((u) => /^(https?:)?\/\//i.test(u) || /^(data|blob):/i.test(u));
+
+    return Array.from(new Set(normalized));
 };

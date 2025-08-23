@@ -71,6 +71,11 @@
     color: #101828;
 }
 
+.price::before {
+    content: "€";
+    margin-right: 4px;
+}
+
 /* Кнопка-серце — фіксована, без стиснення */
 .favBtn {
     background: transparent;
@@ -82,45 +87,6 @@
     /* не стискається */
 }
 
-.location {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-width: 0;
-}
-
-.locIcon {
-    width: 16px;
-    height: 16px;
-    flex: 0 0 16px;
-    color: currentColor;
-    /* SVG має підтримувати currentColor */
-}
-
-.locationText {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    min-width: 0;
-}
-
-
-.meta {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    color: #101828;
-    font-size: 14px;
-    margin-bottom: 14px;
-}
-
-.subMeta {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-}
-
 .ratingLink {
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
@@ -129,14 +95,6 @@
     text-decoration-color: currentColor;
     white-space: nowrap;
     /* щоб не ламало на два рядки */
-}
-
-.star {
-    width: 16px;
-    height: 16px;
-    flex: 0 0 16px;
-    color: #ffc531;
-    /* якщо іконка підтримує currentColor */
 }
 
 .desc {
@@ -161,8 +119,6 @@
     padding: 0;
     list-style: none;
 }
-
-.tagItem {}
 
 .break {
     flex-basis: 100%;
@@ -195,15 +151,4 @@
 .moreBtn:hover {
     background: #d84343;
     text-decoration: none;
-}
-
-/* Адаптив */
-@media (max-width: 900px) {
-    .card {
-        grid-template-columns: 1fr;
-    }
-
-    .cover {
-        height: 200px;
-    }
 }

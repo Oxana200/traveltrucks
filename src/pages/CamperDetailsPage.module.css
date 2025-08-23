@@ -1,0 +1,164 @@
+/* ---- Page header ---- */
+.page {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding-top: 48px;
+    padding-left: 64px;
+    display: grid;
+}
+
+.header {
+    display: grid;
+}
+
+.title {
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 1.33333;
+    color: #101828;
+    margin-bottom: 8px;
+}
+
+.price::before {
+    content: "€";
+    margin-right: 4px;
+}
+
+.meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.price {
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 1.33333;
+    color: #101828;
+    margin-bottom: 28px;
+}
+
+/* ---- Gallery ---- */
+.gallerySection {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    margin-bottom: 28px;
+}
+
+.gallery {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    align-items: flex-start;
+    /* було stretch — ламало радіус/висоту */
+    justify-content: flex-start;
+}
+
+.galleryItem {
+    position: relative;
+    width: 292px;
+    /* як на макеті */
+    height: 312px;
+    /* як на макеті */
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f3f4f6;
+}
+
+.galleryImg {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+}
+
+/* ---- Description ---- */
+.descText {
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #475467;
+    margin-bottom: 60px;
+}
+
+/* ---- Tabs ---- */
+.tabs {
+    display: flex;
+    gap: 12px;
+    position: relative;
+    padding-bottom: 18px;
+    /* опускаємо базову лінію */
+    border-bottom: 2px solid #e5e7eb;
+    /* товстіша базова лінія */
+    margin-bottom: 44px;
+}
+
+.tab {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 10px 16px;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1.2;
+    color: #101828;
+    cursor: pointer;
+    position: relative;
+    /* для ::after */
+}
+
+.tab:hover {
+    background: rgba(0, 0, 0, 0.04);
+}
+
+/* активний індикатор — червона смуга, товща і нижче */
+.tabActive::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -18px;
+    /* точно по базовій лінії .tabs */
+    height: 4px;
+    /* товстіша */
+    background: #e44848;
+    /* колір із макета */
+    border-radius: 2px;
+}
+
+/* Дві колонки під табами */
+.columns {
+    display: grid;
+    grid-template-columns: 1fr 631px;
+    /* як у макеті */
+    gap: 24px;
+    align-items: start;
+}
+
+/* Ліва сіра картка для Features+Details */
+.featuresCard {
+    background: #f7f7f7;
+    border-radius: 10px;
+    padding: 44px 52px;
+    display: grid;
+    height: 620px;
+}
+
+/* Ліва колонка для Reviews (без сірої підкладки) */
+.reviewsCol {
+    display: grid;
+    gap: 24px;
+    background: transparent;
+}
+
+/* Права картка з формою */
+.bookingCard {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 1px 1px rgba(16, 24, 40, .04);
+}

@@ -1,54 +1,51 @@
 @import "react-datepicker/dist/react-datepicker.css";
 
-:root {
-  --font-base: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
-    "Noto Sans", "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
-}
-
-body {
-  font-family: var(--font-base);
-}
-
+/* ===== База ===== */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-/* 2) Базові дефолти */
 html,
 body,
 #root {
   height: 100%;
 }
 
-html,
-body {
-  margin: 0;
-  padding: 0;
-}
-
-html,
-body {
-  margin: 0;
-  padding: 0;
-}
-
-/* підстраховка від горизонтального скролу у Windows */
 html {
   overflow-x: clip;
-  /* можна замінити на hidden, якщо потрібно */
 }
 
 body {
   margin: 0;
+  padding: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   line-height: 1.5;
+  color: #101828;
+  background: #fff;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
-/* Медія: ніколи не “вилазять” за контейнер */
+/* ===== Ресети ===== */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
 img,
 picture,
 video,
@@ -58,21 +55,19 @@ svg {
   max-width: 100%;
 }
 
-/* Форми наслідують шрифт */
-input,
 button,
+input,
 textarea,
 select {
   font: inherit;
 }
 
-/* Кнопки клікабельні за замовчуванням (вимога ТЗ) */
 button,
 [role="button"] {
   cursor: pointer;
 }
 
-/* Посилання без синього “дефаулту”, але з хоувером */
+/* Посилання без синього дефолту, з підкресленням по hover */
 a {
   color: inherit;
   text-decoration: none;
@@ -80,4 +75,16 @@ a {
 
 a:hover {
   text-decoration: underline;
+}
+
+/* Акуратний фокус */
+:focus-visible {
+  outline: none;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Утиліта (за бажанням): вертикальні відступи всередині контейнера .stack */
+.stack>*+* {
+  margin-top: 12px;
 }

@@ -1,9 +1,11 @@
 import { useState } from "react";
 import DatePicker from "react-datepicker";
 import { uk } from "date-fns/locale";
+import { format } from "date-fns";                 // важливо: імпорт format
 import toast from "react-hot-toast";
+import styles from "./BookingForm.module.css";
 
-// Хелпер для ISO-подання дати (YYYY-MM-DD)
+// ISO: YYYY-MM-DD
 const toISODate = (d) => {
   if (!(d instanceof Date)) return "";
   const y = d.getFullYear();
@@ -15,7 +17,7 @@ const toISODate = (d) => {
 export default function BookingForm({ camper }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [date, setDate] = useState(null); // Date
+  const [date, setDate] = useState(null);
   const [comment, setComment] = useState("");
 
   const today = new Date();
@@ -29,17 +31,16 @@ export default function BookingForm({ camper }) {
 
     const payload = {
       camperId: camper?.id ?? null,
-      name,
-      email,
+      name: name.trim(),
+      email: email.trim(),
       date: toISODate(date),
       comment: comment.trim(),
     };
 
-    // Імітація запиту (можна замінити на реальний POST, якщо зʼявиться ендпоінт)
-    // toast.promise(Promise.resolve(), { loading: "Надсилаємо…", success: "Бронювання успішне", error: "Помилка" })
+    // TODO: надіслати payload на бекенд
+    // console.debug("booking payload:", payload);
     toast.success("Бронювання успішне");
 
-    // Очистка
     setName("");
     setEmail("");
     setDate(null);
@@ -47,66 +48,99 @@ export default function BookingForm({ camper }) {
   };
 
   return (
-    <section>
-      <h3>Booking</h3>
-      <form onSubmit={onSubmit} noValidate>
-        <div>
-          <label>
-            Name
-            <input
-              required
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Your name"
-            />
-          </label>
+    <section className={styles.block}>
+      <h3 className={styles.title}>Book your campervan now</h3>
+      <p className={styles.subtitle}>Stay connected! We are always ready to help you.</p>
+
+      <form onSubmit={onSubmit} noValidate className={styles.form}>
+        <div className={styles.field}>
+          <label htmlFor="bf-name" className={styles.srOnly}>Name</label>
+          <input
+            id="bf-name"
+            name="name"
+            required
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Name*"
+            className={styles.input}
+            autoComplete="name"
+          />
         </div>
 
-        <div>
-          <label>
-            Email
-            <input
-              required
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
-            />
-          </label>
+        <div className={styles.field}>
+          <label htmlFor="bf-email" className={styles.srOnly}>Email</label>
+          <input
+            id="bf-email"
+            name="email"
+            type="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Email*"
+            className={styles.input}
+            autoComplete="email"
+            inputMode="email"
+          />
         </div>
 
-        <div>
-          <label>
-            Booking date
-            <DatePicker
-              selected={date}
-              onChange={setDate}
-              locale={uk}
-              dateFormat="dd.MM.yyyy"
-              minDate={today}
-              placeholderText="Select a date"
-              showPopperArrow
-              popperPlacement="bottom-start"
-              showMonthDropdown
-              showYearDropdown
-              dropdownMode="select"
-            />
-          </label>
+        <div className={styles.field}>
+          <label htmlFor="bf-date" className={styles.srOnly}>Booking date</label>
+          <DatePicker
+            id="bf-date"
+            selected={date}
+            onChange={setDate}
+            locale={uk}
+            dateFormat="dd.MM.yyyy"
+            minDate={today}
+            placeholderText="Booking date*"
+            className={styles.input}                /* інпут стилізується як звичайне поле */
+            popperPlacement="bottom-start"
+            calendarClassName={styles.dp}           /* клас на корені календаря */
+            popperClassName={styles.dpPopper}       /* клас на поппері */
+            renderCustomHeader={({
+              date,
+              decreaseMonth,
+              increaseMonth,
+              prevMonthButtonDisabled,
+              nextMonthButtonDisabled,
+            }) => (
+              <div className={styles.dpHeader}>
+                <button
+                  type="button"
+                  className={styles.nav}
+                  onClick={decreaseMonth}
+                  disabled={prevMonthButtonDisabled}
+                  aria-label="Previous month"
+                />
+                <div className={styles.monthLabel}>
+                  {format(date, "LLLL yyyy", { locale: uk })}
+                </div>
+                <button
+                  type="button"
+                  className={styles.nav}
+                  onClick={increaseMonth}
+                  disabled={nextMonthButtonDisabled}
+                  aria-label="Next month"
+                />
+              </div>
+            )}
+          />
         </div>
 
-        <div>
-          <label>
-            Comment
-            <textarea
-              rows={3}
-              value={comment}
-              onChange={(e) => setComment(e.target.value)}
-              placeholder="Optional"
-            />
-          </label>
+        <div className={styles.field}>
+          <label htmlFor="bf-comment" className={styles.srOnly}>Comment</label>
+          <textarea
+            id="bf-comment"
+            name="comment"
+            rows={3}
+            value={comment}
+            onChange={(e) => setComment(e.target.value)}
+            placeholder="Comment"
+            className={`${styles.input} ${styles.textarea}`}
+          />
         </div>
 
-        <button type="submit">Book</button>
+        <button type="submit" className={styles.submit}>Send</button>
       </form>
     </section>
   );

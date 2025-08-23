@@ -1,11 +1,16 @@
+// src/components/CamperCard.jsx
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
+import { Fragment } from "react";
+
 import Chip from "./Chip";
+import MetaInfo from "./MetaInfo"; // ✅ мета-блок (рейтинг + reviews + локація)
+
 import { formatPrice } from "../utils/formatPrice";
 import { FEATURE_ICON_BY_KEY } from "../constants/featureIcons";
-import { IconStar, IconHeartLine, IconHeartFill, IconHeart } from "../assets/icons";
+import { IconHeartLine, IconHeartFill, IconHeart } from "../assets/icons";
 import { toggleFavorite } from "../features/favorites/favoritesSlice";
-import { Fragment } from "react";
+
 import styles from "./CamperCard.module.css";
 
 // ---- налаштування/хелпери ----
@@ -41,20 +46,6 @@ const PRIORITY_FALLBACK = [
 ];
 
 const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
-
-// Іконка карти з вашого словника іконок
-const MapIcon = FEATURE_ICON_BY_KEY.map || null;
-
-// "Country, City" -> "City, Country"
-function formatLocationDisplay(raw) {
-  if (!raw) return "";
-  const parts = String(raw).split(",").map((p) => p.trim()).filter(Boolean);
-  if (parts.length >= 2) {
-    const [country, city] = parts;
-    return `${city}, ${country}`;
-  }
-  return raw;
-}
 
 function buildChips(camper, filters) {
   const chips = [];
@@ -168,38 +159,30 @@ export default function CamperCard({ camper }) {
           </div>
         </header>
 
-        <div className={styles.meta}>
-  <div className={styles.subMeta}>
-    <IconStar className={styles.star} aria-hidden="true" />
-    <span className={styles.ratingLink}>
-      {Number(rating ?? 0).toFixed(1)}
-      {reviewsTotal > 0 && (
-        <> ({reviewsTotal} {reviewsTotal === 1 ? "review" : "reviews"})</>
-      )}
-    </span>
-  </div>
-
-  <span className={styles.location}>
-    {MapIcon ? <MapIcon className={styles.locIcon} aria-hidden="true" /> : null}
-    <span className={styles.locationText}>{formatLocationDisplay(location)}</span>
-  </span>
-</div>
+        {/* ✅ перевикористовуємо MetaInfo */}
+        <MetaInfo
+          rating={rating}
+          reviewsCount={reviewsTotal}
+          location={location}
+          linkToReviews={`/catalog/${id}#reviews`}
+          className={styles.meta}
+        />
 
         {description ? <p className={styles.desc}>{description}</p> : null}
 
         {chips.length > 0 ? (
-  <ul className={styles.tags} role="list">
-    {chips.map(({ key, label, Icon }, i) => (
-      <Fragment key={key}>
-        <li className={styles.tagItem}>
-          <Chip variant="pill" label={label} icon={Icon} interactive={false} />
-        </li>
-        {/* Після 3-го елемента (i === 2) вставляємо перенос рядка */}
-        {i === 2 && <li className={styles.break} aria-hidden="true" />}
-      </Fragment>
-    ))}
-  </ul>
-) : null}
+          <ul className={styles.tags} role="list">
+            {chips.map(({ key, label, Icon }, i) => (
+              <Fragment key={key}>
+                <li className={styles.tagItem}>
+                  <Chip variant="pill" label={label} icon={Icon} interactive={false} />
+                </li>
+                {/* Перенос після 3-го елемента (тобто 4-й піде вниз) */}
+                {i === 2 && <li className={styles.break} aria-hidden="true" />}
+              </Fragment>
+            ))}
+          </ul>
+        ) : null}
 
         <div className={styles.actions}>
           <Link
