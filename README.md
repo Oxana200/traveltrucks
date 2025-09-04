@@ -1,44 +1,67 @@
-# TravelTrucks — фронтенд
+# 🚐 TravelTrucks — Frontend
 
-Клієнтська частина веб-додатку для оренди кемперів. Реалізовано головну сторінку, каталог із фільтрами та пагінацією, сторінку деталей із галереєю, характеристиками, відгуками та формою бронювання. Стек: Vite, React, Redux Toolkit, React Router, Axios.
+Client-side part of the camper rental web application.  
+Implemented: home page, catalog with filters & pagination, camper details page with gallery, specifications, reviews, and booking form.
 
-## Основні функції
+**Tech stack:** Vite ⚡ | React ⚛️ | Redux Toolkit 🛠 | React Router 🧭 | Axios 🌐
 
-- Маршрути: `/` (Home), `/catalog` (каталог), `/catalog/:id` (деталі).
-- Фільтрація **на бекенді**: локація (випадаючий список міст → `Ukraine, <City>`), тип кузова (`panelTruck | fullyIntegrated | alcove`), фічі (`AC, bathroom, kitchen, TV, radio, refrigerator, microwave, gas, water`). Перед новим запитом результати скидаються.
-- Пагінація кнопкою **Load More** з урахуванням активних фільтрів.
-- Обране із персистом у `localStorage`.
-- Деталі кемпера: галерея фото (універсальний екстрактор URL), блоки **Features/Details**, відгуки з 5-зірковим рейтингом, форма бронювання з валідацією та нотифікацією про успіх.
-- Ціна відображається у форматі `8000.00`.
+---
 
-## Встановлення та запуск
+## ✨ Features
 
-Вимоги: Node.js 18+
+- **Routing**:  
+  `/` (Home) · `/catalog` (Catalog) · `/catalog/:id` (Camper details)
+
+- **Backend filtering**:
+
+  - 📍 Location (`Ukraine, <City>`)
+  - 🚙 Camper type (`panelTruck | fullyIntegrated | alcove`)
+  - ⚙️ Features (`AC, bathroom, kitchen, TV, radio, refrigerator, microwave, gas, water`)  
+    👉 Results reset before every new request
+
+- **Pagination**: Load more cards with **Load More** button, respecting active filters
+
+- **Favorites**: Persistent state in `localStorage`
+
+- **Camper details**:
+
+  - 🖼 Photo gallery (universal URL extractor)
+  - 📑 **Features/Details** sections
+  - ⭐ Reviews with 5-star rating
+  - 📝 Booking form with validation & success notification
+
+- **Price format**: `8000.00`
+
+---
+
+## ⚡ Installation & Setup
+
+Requirements: **Node.js 18+**
 
 ```bash
-# встановити залежності
+# install dependencies
 npm install
 
-# режим розробки
+# start in development mode
 npm run dev
 
-# прод-збірка
+# build for production
 npm run build
 
-# прев’ю прод-збірки локально
+# preview production build locally
 npm run preview
 ```
 
-## Використання
+🚀 Usage
 
-1. Відкрити `/` і натиснути **View Now** для переходу до каталогу.
-2. На `/catalog` обрати фільтри та натиснути **Apply filters** (результати оновляться з бекенду).
-3. Догружати картки кнопкою **Load More**; додавати/видаляти в **Обране**.
-4. Натиснути **Show more** на картці — відкриється `/catalog/:id` у новій вкладці з галереєю, характеристиками, відгуками та формою бронювання.
-5. Заповнити форму (ім’я, email, дата) — після відправлення з’явиться нотифікація про успішне бронювання.
+Open / and click View Now to navigate to the catalog
+On /catalog, select filters and click Apply filters → results update from backend
+Load more campers with Load More button; add/remove favorites
+Click Show more on a card → camper details (/catalog/:id) open in a new tab
+Fill in booking form (name, email, date) → see success notification 🎉
 
-## Автор
+👩‍💻 Author
 
-- Ім’я: Оксана
-- GitHub: https://github.com/Oxana200
-- Email: oxanamoisiuk7@gmail.com
+Name: Oksana
+GitHub: Oxana200
+Email: oxanamoisiuk7@gmail.com

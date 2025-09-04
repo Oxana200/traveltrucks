@@ -2,7 +2,7 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { getCampers } from "../../api/campersApi";
 import { createListSignal } from "../../api/requestControllers";
 
-const PAGE_SIZE = 12;
+const PAGE_SIZE = 4;
 
 const isCanceled = (err) =>
     err?.name === "CanceledError" ||

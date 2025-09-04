@@ -55,9 +55,13 @@ svg {
 
 button,
 input,
-textarea,
 select {
   font: inherit;
+}
+
+textarea {
+  font: inherit;
+  resize: none !important;
 }
 
 button,
